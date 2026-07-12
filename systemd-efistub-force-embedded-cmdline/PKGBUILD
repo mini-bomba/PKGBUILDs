@@ -1,0 +1,151 @@
+# Maintainer: mini-bomba <55105495+mini-bomba@users.noreply.github.com>
+
+# based on https://gitlab.archlinux.org/archlinux/packaging/packages/systemd/-/blob/dc3865b63559afaa797213c32f115b4dc1362649/PKGBUILD
+
+pkgname=systemd-efistub-force-embedded-cmdline
+pkgdesc="systemd's efistub patched to ignore the bootloader's cmdline"
+pkgver=261.1
+pkgrel=1
+arch=('x86_64')
+license=('LGPL-2.1-or-later')
+url='https://www.github.com/systemd/systemd'
+makedepends=('git' 'meson' 'gcc' 'diffutils' 'gperf' 'python-jinja' 'python-pyelftools' 'tpm2-tss' 'pkgconf' 'python-pefile')
+validpgpkeys=('63CDA1E5D3FC22B998D20DD6327F26951A015CC4'  # Lennart Poettering <lennart@poettering.net>
+              'A9EA9081724FFAE0484C35A1A81CEA22BC8C7E2E'  # Luca Boccassi <luca.boccassi@gmail.com>
+              '9A774DB5DB996C154EBBFBFDA0099A18E29326E1'  # Yu Watanabe <watanabe.yu+github@gmail.com>
+              '5C251B5FC54EB2F80F407AAAC54CA336CFEB557E') # Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl>
+
+source=(
+  "git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed"
+  "0001-ignore-bootloader-cmdline.patch"
+)
+sha512sums=('70d0c0faddb4d313329109528a37b83186630a0aba16bd675d17682091662f226b36a76b7f5affee1dd78587d27db002f1cf7bb7f0b63a124f888eefaf2e1636'
+            '057ea7168cc3ddb50cee128015129095b705f41e01822425ef4ae63e2f76b29167d6d25f99b4e86f7e798a42db13d0a22c715086c84d58cd4e4d8db4a54cab66')
+
+prepare() {
+  cd systemd
+
+  git apply $srcdir/0001-ignore-bootloader-cmdline.patch
+}
+
+build() {
+  local _meson_options=(
+    -Dmode=release
+
+    # disable everything lol
+    -Dacl=disabled
+    -Daudit=disabled
+    -Dima=false
+    -Dipe=false
+    -Dpam=disabled
+    -Dseccomp=disabled
+    -Dsmack=false
+    -Dblkid=disabled
+    -Delfutils=disabled
+    -Dgcrypt=disabled
+    -Dgnutls=disabled
+    -Dlibarchive=disabled
+    -Dlibcryptsetup=disabled
+    -Dlibcryptsetup-plugins=disabled
+    -Dapparmor=disabled
+    -Dlibcrypt=disabled
+    -Dlibcurl=disabled
+    -Dlibfido2=disabled
+    -Dlibidn2=disabled
+    -Dmicrohttpd=disabled
+    -Dopenssl=disabled
+    -Dp11kit=disabled
+    -Dfdisk=disabled
+    -Dbpf-framework=disabled
+    -Dpcre2=disabled
+    -Dpwquality=disabled
+    -Dqrencode=disabled
+    -Dxkbcommon=disabled
+    -Dbacklight=false
+    -Dbinfmt=false
+    -Dcoredump=false
+    -Denvironment-d=false
+    -Dfirstboot=false
+    -Dhibernate=false
+    -Dhostnamed=false
+    -Dnss-resolve=disabled
+    -Dnss-systemd=false
+    -Doomd=false
+    -Dportabled=false
+    -Dpstore=false
+    -Dquotacheck=false
+    -Dresolve=false
+    -Drfkill=false
+    -Dsysext=false
+    -Dsysinstall=false
+    -Danalyze=false
+    -Dsysusers=false
+    -Dstoragetm=false
+    -Dtimedated=false
+    -Dtimesyncd=false
+    -Dtmpfiles=false
+    -Duserdb=false
+    -Dvconsole=false
+    -Dxdg-autostart=false
+    -Didn=false
+    -Dpolkit=disabled
+    -Dkmod=disabled
+    -Ddbus=disabled
+    -Dglib=disabled
+    -Dcompat-sysv-interfaces=false
+    -Dutmp=false
+    -Dldconfig=false
+    -Dadm-group=false
+    -Dwheel-group=false
+    -Dgshadow=false
+    -Dfuzz-tests=false
+    -Dhwdb=false
+    -Dkernel-install=false
+    -Dlocaled=false
+    -Dlogind=false
+    -Dmachined=false
+    -Dmountfsd=false
+    -Dnetworkd=false
+    -Dnspawn=disabled
+    -Dnsresourced=false
+    -Dnss-myhostname=false
+    -Dlink-udev-shared=false
+    -Dlink-systemctl-shared=false
+    -Dlink-networkd-shared=false
+    -Dlink-timesyncd-shared=false
+    -Dlink-journalctl-shared=false
+    -Dlink-boot-shared=false
+    -Dlink-portabled-shared=false
+    -Dinitrd=false
+    -Dpasswdqc=disabled
+    -Dselinux=disabled
+    -Dxenctrl=disabled
+    -Drepart=disabled
+    -Dimds=disabled
+    -Dimportd=disabled
+    -Dsysupdate=disabled
+    -Dhomed=disabled
+    -Dremote=disabled
+    -Dnss-mymachines=disabled
+    -Dvmspawn=disabled
+
+    # enable the things we actually care about
+    -Dbootloader=enabled
+    -Dtpm2=enabled
+
+    # idk if this does anything, but might as well include it
+    -Dsbat-distro='arch'
+    -Dsbat-distro-summary='Arch Linux'
+    -Dsbat-distro-pkgname="${pkgname}"
+    -Dsbat-distro-version="${pkgver}"
+    -Dsbat-distro-url="https://archlinux.org/packages/core/x86_64/${pkgname}/"
+  )
+
+  arch-meson "systemd" build "${_meson_options[@]}" $MESON_EXTRA_CONFIGURE_OPTIONS
+
+  meson compile -C build
+}
+
+package() {
+  install -D -m444 build/src/boot/linuxx64.efi.stub "$pkgdir/usr/lib/systemd/boot/efi/linuxx64.forcecmdline.efi.stub"
+}

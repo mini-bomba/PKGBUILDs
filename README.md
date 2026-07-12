@@ -5,9 +5,10 @@ This repository contains some of my own (or edits of other) PKGBUILDs for Arch L
 ## Table of contents
 
 | Directory/PKGBUILD name         | Short summary                                                                                                                                                |
-|---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [nvidia-merged](/nvidia-merged) | Package script for merged NVIDIA drivers from [vGPU-Unlock-patcher](https://github.com/VGPU-Community-Drivers/vGPU-Unlock-patcher). Does not patch drivers.  |
-| [nvidia-grid](/nvidia-grid)     | Package script for NVIDIA GRID drivers. Does not download drivers.                                                                                           |
+|-----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [systemd-efistub-force-embedded-cmdline](/systemd-efistub-force-embedded-cmdline) | systemd's efistub patched to ignore any commandline parameters passed in via the bootloader                                                                  |
+| [nvidia-merged](/nvidia-merged)                                                   | Package script for merged NVIDIA drivers from [vGPU-Unlock-patcher](https://github.com/VGPU-Community-Drivers/vGPU-Unlock-patcher). Does not patch drivers.  |
+| [nvidia-grid](/nvidia-grid)                                                       | Package script for NVIDIA GRID drivers. Does not download drivers.                                                                                           |
 
 ## Building packages
 

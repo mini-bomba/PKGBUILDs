@@ -1,0 +1,13 @@
+diff --git a/src/boot/stub.c b/src/boot/stub.c
+index 94c4ac49e4..d11c8351bf 100644
+--- a/src/boot/stub.c
++++ b/src/boot/stub.c
+@@ -1153,7 +1153,7 @@ static void settle_command_line(
+          * a cmdline baked into the UKI or we are in confidential VM mode. */
+ 
+         if (!isempty(*cmdline)) {
+-                if (secure_boot_enabled() && (PE_SECTION_VECTOR_IS_SET(sections + UNIFIED_SECTION_CMDLINE) || is_confidential_vm()))
++                if (true)
+                         /* Drop the custom cmdline */
+                         *cmdline = mfree(*cmdline);
+                 else {
