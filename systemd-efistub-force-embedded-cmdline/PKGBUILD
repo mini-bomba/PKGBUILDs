@@ -4,7 +4,7 @@
 
 pkgname=systemd-efistub-force-embedded-cmdline
 pkgdesc="systemd's efistub patched to ignore the bootloader's cmdline"
-pkgver=261.1
+pkgver=261.2
 pkgrel=1
 arch=('x86_64')
 license=('LGPL-2.1-or-later')
@@ -19,7 +19,7 @@ source=(
   "git+https://github.com/systemd/systemd#tag=v${pkgver/rc/-rc}?signed"
   "0001-ignore-bootloader-cmdline.patch"
 )
-sha512sums=('70d0c0faddb4d313329109528a37b83186630a0aba16bd675d17682091662f226b36a76b7f5affee1dd78587d27db002f1cf7bb7f0b63a124f888eefaf2e1636'
+sha512sums=('1c2a3aed0b7c613040722ef1bd063a1f35d2f3993e0f678701ef5e4d42d31628804df477158e5fa2bb47e523a9969d01cfb7622762cf32ff44e0367e5f432368'
             '057ea7168cc3ddb50cee128015129095b705f41e01822425ef4ae63e2f76b29167d6d25f99b4e86f7e798a42db13d0a22c715086c84d58cd4e4d8db4a54cab66')
 
 prepare() {
@@ -128,6 +128,7 @@ build() {
     -Dremote=disabled
     -Dnss-mymachines=disabled
     -Dvmspawn=disabled
+    -Dtests=false
 
     # enable the things we actually care about
     -Dbootloader=enabled
