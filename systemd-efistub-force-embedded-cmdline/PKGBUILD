@@ -143,6 +143,7 @@ build() {
     -Dptybroker=disabled
     -Dsleep=disabled
     -Drandomseed=false
+    -Defi-secondary-arch=disabled
 
     # enable the things we actually care about
     -Dbootloader=enabled
